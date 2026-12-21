@@ -26,7 +26,7 @@ async function connectToDb() {
 
 async function sendEmail(recipient, subject, body, inReplyTo = null, references = null, originalBody = null, emailKey, my_email, id) {
     let transporter;
-    if(my_email=== "ahmed@alcaotar.com" || my_email=== "ahmed.ait.el.aouad@alcaotar.com" || my_email=== "ahmed.aitelaouad@alcaotar.com" ){
+    if(my_email=== process.env.EMAIL_1 || my_email=== process.env.EMAIL_2 || my_email=== process.env.EMAIL_3 ){
     transporter = nodemailer.createTransport({
         host: "smtp.zoho.com",
         port: 465,
@@ -35,7 +35,7 @@ async function sendEmail(recipient, subject, body, inReplyTo = null, references 
             user: process.env.EMAIL_USER1,
             pass: process.env.EMAIL_PASS1,
         },
-    });} else if(my_email=== "ahmed@alcaotar.agency" || my_email=== "ahmed.ait.el.aouad@alcaotar.agency" || my_email=== "ahmed.aitelaouad@alcaotar.agency"){
+    });} else if(my_email=== process.env.EMAIL_4 || my_email=== process.env.EMAIL_5 || my_email=== process.env.EMAIL_6){
         transporter = nodemailer.createTransport({
             host: "smtp.zoho.com",
             port: 465,
